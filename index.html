@@ -50,13 +50,7 @@ li.on .media{grid-column:2/-1;justify-self:start;width:100%}li.on .media.v{width
 #back{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;max-width:calc(100vw - 32px);min-height:48px;padding:0 20px;border:2px solid #3a0f1c;border-radius:24px;background:var(--sun);color:#3a0f1c;font:600 16px Figtree,system-ui,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 16px #0006}
 #back:hover{background:#fff}
 .ctl .wa{flex:1 1 auto;min-height:44px;padding:0 10px;border:1px solid #1a7f4b;border-radius:6px;background:#1a7f4b;color:#fff;font:600 15px Figtree,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}.ctl .wa:hover{background:#12613a}.ctl svg{width:18px;height:18px;fill:currentColor;flex:none}
-#test{border-top:4px solid var(--sun)}#test h3{margin:28px 0 4px}#test h3:first-child{margin-top:0}
-#test .unit{grid-template-columns:minmax(0,1fr)}#test .unit>div{max-width:760px}#test ol{counter-reset:q;display:block;overflow:visible;margin:0;padding:0}#test li label{display:inline;width:auto;height:auto;margin:0;cursor:auto}#test ul li{display:list-item;padding:4px 0;border:0}#test .in>div,#test li>div{min-width:0}#test ol>li{display:block;counter-increment:q;position:relative;padding:16px 0 16px 36px}#test ol>li::before{content:counter(q) ".";position:absolute;left:0;font-weight:700}
-#test input{font:600 16px Figtree,system-ui,sans-serif;width:150px;max-width:100%;min-height:40px;padding:0 8px;border:0;border-bottom:2px solid var(--sub);border-radius:4px 4px 0 0;background:var(--soft);color:var(--ink)}
-#test textarea{display:block;width:100%;min-height:104px;margin-top:10px;padding:10px;font:16px/1.5 Figtree,system-ui,sans-serif;border:1px solid var(--sub);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}
-#test .res{font-size:15px;margin-top:6px}#test .ok .res{font-weight:700}#test .ok input{border-color:#2f9e5b}#test .no input{border-color:#e0453a}
-#test summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline}#test details ul{margin:0;padding-left:20px}#test details p{margin-top:8px}
-#test .go{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}#test .go button{min-height:44px;padding:0 16px;border:1px solid var(--sub);border-radius:6px;background:var(--bg);color:var(--ink);font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}#test .go .main{background:var(--sun);color:#3a0f1c;border-color:var(--sun)}#score{font-weight:700}
+#end{border-top:4px solid var(--sun)}#end p{margin-top:8px}.cta{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:0 24px;border-radius:6px;background:var(--sun);color:#3a0f1c;font-weight:700;text-decoration:none}.cta:hover{background:#fff}
 [hidden]{display:none!important}
 footer{background:var(--hero);color:var(--hi)}footer .in{display:grid;grid-template-columns:1fr 1fr;gap:32px 48px}
 footer h2{font-size:26px;margin-bottom:12px}footer p+p{margin-top:10px}
@@ -68,7 +62,7 @@ footer h2{font-size:26px;margin-bottom:12px}footer p+p{margin-top:10px}
 <p>68 free YouTube lessons in 10 units, about 9 hours in total. Start at step 1 and climb. Play a lesson here and the next one follows by itself. Loop repeats the same one. Tick each lesson when you finish.</p>
 <p><a href="shorts/">Short on time? Take the Shorts course</a></p>
 <p>Shorts courses made for: <a href="married-men/">married men</a>, <a href="unmarried-men/">unmarried men</a>, <a href="married-women/">married women</a>, <a href="unmarried-women/">unmarried women</a></p>
-<p id="tl"><a href="#test">Finished? Take the test</a></p>
+<p id="tl"><a href="test/">Finished? Take the test</a></p>
 <nav class="steps" id="steps" aria-label="Units"></nav>
 <div class="lv"><span>Basic</span><span>Intermediate</span><span>Advanced</span></div>
 </div></header>
@@ -77,14 +71,12 @@ footer h2{font-size:26px;margin-bottom:12px}footer p+p{margin-top:10px}
 <select id="len" aria-label="Length"><option value="">Any length</option><option value="s">3 minutes or less</option><option value="l">Over 3 minutes</option></select>
 <span id="prog" role="status"></span></div></div>
 <main id="main"></main>
-<section class="band" id="test"><div class="in unit"><div><span class="tag">Test</span><h2>Test yourself</h2><p>Answers follow what the creators say in the videos. They are opinions, not proven facts.</p><p>What you type stays in this browser. Nobody else sees it.</p></div>
-<div><h3>Fill in the blanks</h3><p>One word for each blank. Small spelling mistakes are fine.</p><ol id="fb"></ol><div class="go"><button type="button" class="main" id="chk">Check answers</button><button type="button" id="rev">Show all answers</button><button type="button" id="clr">Start again</button><span id="score" role="status"></span></div>
-<h3>In your own words</h3><p>There is no single right answer. Write yours first, then compare.</p><ol id="wr"></ol></div></div></section>
+<section class="band" id="end"><div class="in"><h2>Finished?</h2><p>Test yourself with fill in the blanks and open questions.</p><a class="cta" href="test/">Take the test</a></div></section>
 <button type="button" id="back" hidden></button>
 <footer class="band"><div class="in">
 <div><h2>Before you rely on this</h2>
 <p>These are the creators’ opinions, and many speak about “women” as if they were all alike. No video can tell you what one person thinks. Asking her will.</p>
-<p>Lesson notes are based on each video’s title and its creator’s description, not a full viewing. The test is based on the videos’ captions, many of them automatic. Some videos contain strong language or adult themes. Health clips are not medical advice.</p>
+<p>Lesson notes are based on each video’s title and its creator’s description, not a full viewing. Some videos contain strong language or adult themes. Health clips are not medical advice.</p>
 <p>All lessons were free to watch on 31 December 2026. Creators can remove videos later.</p></div>
 <div><h2>Channels used</h2><p class="chs" id="chs"></p></div>
 </div></footer>
@@ -189,29 +181,8 @@ if(b.matches('.play'))play(m,false);
 else if(b.matches('.rep'))mine&&now.heard?again():play(m,mine&&now.loop);
 else if(!mine)play(m,true);else{now.loop=!now.loop;paint()}});
 $('lang').onchange=$('len').onchange=filt;prog();
-// Test: fill in the blanks (checked here) and open questions (compared by the reader). Saved in this browser only.
-const Q={"b": [["The first of the three points is to notice the ___ she gives you.", ["signals", "signal", "signs", "sign"], "GmxNzPYoKiI"], ["The three needs named are emotional safety, ___ and being chosen.", ["consistency", "being consistent"], "p3KD_HPx1Jo"], ["The creator says his drive follows a daily rhythm, while hers follows a ___ one.", ["monthly", "cyclical", "28 day", "month"], "2IiEUjFVQ-8"], ["The clip says his body runs on a 24-hour clock and hers on a ___-day one.", ["28", "twenty eight"], "3PYn00dxnpU"], ["Trust is built less by what you say than by what you consistently ___.", ["do"], "j6uTg08HnhM"], ["The three things named are presence, protection and ___.", ["patience"], "wuZmdWOqMEE"], ["“Holding the trash” means listening while someone empties their ___.", ["basket"], "UEopB7MLMZA"], ["The touch signal to notice most is when she ___ touching you.", ["stops", "stopped"], "HNOr6XszgTs"], ["An emotionally intelligent man stays respectful even during a ___.", ["disagreement", "argument", "conflict", "fight", "quarrel"], "Dgi0oBmOJe0"], ["Even when he is deeply in love, the creator says, a man should stay in his own ___.", ["frame"], "96nnq9rNyvA"], ["When she says “you don’t care anymore”, she may mean “I ___ you”.", ["miss"], "pYJDUrk42bM"], ["After a fight, the clip says, she remembers the ___ and he remembers how he felt.", ["words", "word"], "cjC_JUkalDw"], ["If she respects him and has a problem with him, she tells him in ___.", ["private"], "CyRmsNeUwKY"], ["This creator claims respect fades when a man cannot make ___ or manage his emotions.", ["decisions", "a decision"], "CbZYVwRG94M"], ["Love is easy to begin. It lasts in a space of respect, ___ and affinity.", ["admiration", "admiring"], "Jx2DqbFMrKw"], ["Of the four behaviours said to predict divorce, the most dangerous is ___.", ["contempt"], "pkWOYqZ2XeE"], ["When only bills and chores are left to talk about, a husband can become a ___.", ["roommate", "flatmate", "housemate"], "G23lwiL_5z4"], ["The first of the five signs of emotional abuse is being ___.", ["degraded", "humiliated", "insulted", "disrespected"], "rRqlMtVAKLE"], ["What gets tolerated gets ___.", ["repeated"], "-NXVfUYer1I"]], "w": [["Think of a couple you know well. What keeps respect and admiration alive between them?", ["The space for love closes when respect and admiration are lost.", "Looking for each other’s strengths opens it again."], ["Jx2DqbFMrKw"] ],
-["Describe a recent argument from both sides. What might each person remember about it?", ["She may replay the words, while he remembers feeling blamed or small.", "“I’m not attacking you, I’m hurt” and “I hear you” are the two sentences the clip suggests.", "Agree on when you will talk again."], ["cjC_JUkalDw"] ],
-["Which of the four behaviours have you seen most often? Write a kinder sentence to use in its place.", ["Name the criticism, contempt, defensiveness or stonewalling honestly.", "Complain about one action, not about the person.", "Take responsibility for your own part."], ["pkWOYqZ2XeE"] ],
-["Give one example of trust built, or lost, through behaviour and not words.", ["The clip’s first three pillars are consistency, transparency and accountability.", "Transparency still leaves room for privacy.", "Small promises kept count for more than big words."], ["j6uTg08HnhM"] ],
-["When did you last try to fix something when the other person only wanted to be heard? What would you do now?", ["Listen without fixing, correcting or defending.", "The aim is to help the person feel less overwhelmed.", "Ask first: “Do you want me to listen or help?”"], ["UEopB7MLMZA"] ],
-["Choose one claim in this course that you disagree with. What evidence would change your mind?", ["Look for evidence, not confidence or view counts.", "Ask whether it is said about everyone, from one story.", "Swap the genders. Does it still sound fair?"], ["CbZYVwRG94M"]]]};
-const TK=K+'-test-'+(location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean).pop()||'main');
-let A={};try{A=JSON.parse(localStorage.getItem(TK)||'{}')||{}}catch{}
-const keep=()=>{try{localStorage.setItem(TK,JSON.stringify(A))}catch{}};
-const les=i=>{const x=all.find(x=>x.i===i);return x?`<a class="to" href="#lesson-${i}">${e(x.t)}</a>`:''};
-if(!Q.b.length&&!Q.w.length)$('test').hidden=true;
-$('fb').innerHTML=Q.b.map(([s,,i],n)=>{const[a,b]=s.split('___');return`<li><label for="b-${n}">${e(a)}</label><input id="b-${n}" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${e(s.replace('___','blank'))}">${e(b)}<p class="res" id="r-${n}" role="status"></p></li>`}).join('');
-$('wr').innerHTML=Q.w.map(([q,p,ids],n)=>`<li><label for="o-${n}">${e(q)}</label><textarea id="o-${n}"></textarea><details><summary>Compare with points from the lessons</summary><ul>${p.map(x=>`<li>${e(x)}</li>`).join('')}</ul>${ids.length?`<p>Watch again: ${ids.map(les).join(', ')}</p>`:''}</details></li>`).join('');
-const nm=s=>s.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/^(a|an|the|to) /,'');
-const near=(a,b)=>{if(a===b)return true;if(b.length<6||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y||x===y.slice(1)||x.slice(1)===y.slice(1)||(x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2))};
-const mark=show=>{let n=0;Q.b.forEach(([,a,i],k)=>{const f=$('b-'+k),l=f.closest('li'),v=nm(f.value),ok=!!v&&a.some(w=>near(v,nm(w)));n+=ok;l.className=ok?'ok':v||show?'no':'';$('r-'+k).innerHTML=ok?`✓ Correct${v===nm(a[0])?'':`. The answer we had: ${e(a[0])}`}`:show?`Answer: <b>${e(a[0])}</b>. Watch again: ${les(i)}`:v?`✗ Not quite. Watch again: ${les(i)}`:`Not answered yet. It is in: ${les(i)}`});$('score').textContent=show?'':`${n} of ${Q.b.length} correct`};
-document.querySelectorAll('#test input,#test textarea').forEach(f=>{f.value=A[f.id]||''});
-$('test').addEventListener('input',v=>{const f=v.target;A[f.id]=f.value;keep();const l=f.closest('.ok,.no');if(l){l.className='';l.querySelector('.res').textContent=''}});
-$('chk').onclick=()=>mark(false);$('rev').onclick=()=>mark(true);
-$('clr').onclick=()=>{document.querySelectorAll('#test input').forEach((f,k)=>{f.value='';delete A[f.id];f.closest('li').className='';$('r-'+k).textContent=''});keep();$('score').textContent=''};
-// Links to one lesson (from the test, or shared in WhatsApp): clear the filters, then go to it.
-const jump=()=>{const t=/^#(lesson-|unit-|test)/.test(location.hash)&&$(location.hash.slice(1).replace('lesson-','w-'));if(!t)return;if(t.closest('[hidden]')){$('lang').value=$('len').value='';filt()}(t.closest('li')||t).scrollIntoView({block:'start'})};
-addEventListener('hashchange',jump);document.addEventListener('click',v=>{const a=v.target.closest('a.to');if(a&&a.hash===location.hash){v.preventDefault();jump()}});
+// Links to one lesson (from the test page, or shared in WhatsApp): clear the filters, then go to it.
+const jump=()=>{const t=/^#(lesson-|unit-)/.test(location.hash)&&$(location.hash.slice(1).replace('lesson-','w-'));if(!t)return;if(t.closest('[hidden]')){$('lang').value=$('len').value='';filt()}(t.closest('li')||t).scrollIntoView({block:'start'})};
+addEventListener('hashchange',jump);
 jump();addEventListener('load',jump);
 }</script></body></html>
